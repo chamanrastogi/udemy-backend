@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 #[Fillable(['name', 'first_name', 'last_name', 'email', 'phone', 'company', 'city', 'address', 'avatar', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -27,7 +28,7 @@ class User extends Authenticatable
         return Attribute::get(function (mixed $value, array $attributes): string {
             $fullName = trim(($attributes['first_name'] ?? '').' '.($attributes['last_name'] ?? ''));
 
-            return $fullName !== '' ? $fullName : (string) ($attributes['name'] ?? '');
+            return $fullName !== '' ? Str::headline($fullName) : (string) ($attributes['name'] ?? '');
         });
     }
 

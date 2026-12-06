@@ -142,6 +142,20 @@
                     </a>
                 </li>
 
+                <li>
+                    <a href="{{ route('about.edit') }}" class="{{ active_class('about') }}">
+                        <i data-feather="info"></i>
+                        <span> About Us </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('contact.edit') }}" class="{{ active_class('contact') }}">
+                        <i data-feather="phone"></i>
+                        <span> Contact Us </span>
+                    </a>
+                </li>
+
                 <li class="menu-title">Pages</li>
 
                 <li>

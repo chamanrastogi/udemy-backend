@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Backend\AboutPageController;
 use App\Http\Controllers\Backend\BlogCategoryController;
 use App\Http\Controllers\Backend\BlogPostController;
+use App\Http\Controllers\Backend\ContactPageController;
 use App\Http\Controllers\Backend\GatewayOneController;
 use App\Http\Controllers\Backend\GatewayTwoController;
 use App\Http\Controllers\Backend\ServiceController;
@@ -37,6 +39,14 @@ Route::middleware(['auth'])->group(function () {
     // Site settings (update only)
     Route::get('settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
     Route::put('settings', [SiteSettingController::class, 'update'])->name('settings.update');
+
+    // About page (update only)
+    Route::get('about', [AboutPageController::class, 'edit'])->name('about.edit');
+    Route::put('about', [AboutPageController::class, 'update'])->name('about.update');
+
+    // Contact page (update only)
+    Route::get('contact', [ContactPageController::class, 'edit'])->name('contact.edit');
+    Route::put('contact', [ContactPageController::class, 'update'])->name('contact.update');
 
     // Blog category datatable actions
     Route::post('blog-categories/delete', [BlogCategoryController::class, 'delete'])->name('blog-categories.delete');
