@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 test('profile page is displayed', function () {
     $user = User::factory()->create();
@@ -18,8 +20,13 @@ test('profile information can be updated', function () {
     $response = $this
         ->actingAs($user)
         ->patch('/profile', [
-            'name' => 'Test User',
+            'first_name' => 'Test',
+            'last_name' => 'User',
             'email' => 'test@example.com',
+            'phone' => '+61 399 615',
+            'company' => 'Acme',
+            'city' => 'Adelaide',
+            'address' => '1 Example Street',
         ]);
 
     $response
@@ -29,8 +36,38 @@ test('profile information can be updated', function () {
     $user->refresh();
 
     $this->assertSame('Test User', $user->name);
+    $this->assertSame('Test', $user->first_name);
+    $this->assertSame('User', $user->last_name);
     $this->assertSame('test@example.com', $user->email);
+    $this->assertSame('+61 399 615', $user->phone);
+    $this->assertSame('Acme', $user->company);
+    $this->assertSame('Adelaide', $user->city);
+    $this->assertSame('1 Example Street', $user->address);
     $this->assertNull($user->email_verified_at);
+});
+
+test('profile avatar can be uploaded', function () {
+    Storage::fake('public');
+
+    $user = User::factory()->create();
+
+    $response = $this
+        ->actingAs($user)
+        ->patch('/profile', [
+            'first_name' => 'Test',
+            'last_name' => 'User',
+            'email' => $user->email,
+            'avatar' => UploadedFile::fake()->image('avatar.jpg'),
+        ]);
+
+    $response
+        ->assertSessionHasNoErrors()
+        ->assertRedirect('/profile');
+
+    $user->refresh();
+
+    $this->assertNotNull($user->avatar);
+    Storage::disk('public')->assertExists($user->avatar);
 });
 
 test('email verification status is unchanged when the email address is unchanged', function () {
@@ -39,7 +76,8 @@ test('email verification status is unchanged when the email address is unchanged
     $response = $this
         ->actingAs($user)
         ->patch('/profile', [
-            'name' => 'Test User',
+            'first_name' => 'Test',
+            'last_name' => 'User',
             'email' => $user->email,
         ]);
 
