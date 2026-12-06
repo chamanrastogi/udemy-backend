@@ -13,6 +13,9 @@
     <!-- App css -->
     <link href="{{ asset('backend/assets/css/app.min.css') }}" rel="stylesheet" type="text/css" id="app-style" />
 
+    <!-- Datatables css -->
+    <link href="{{ asset('backend/assets/libs/datatables.net-bs5/css/dataTables.bootstrap5.min.css') }}" rel="stylesheet" type="text/css" />
+
       <!-- Toastr styles -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.css" rel="stylesheet">
     <!-- Icons -->
@@ -45,11 +48,18 @@
     <script src="{{ asset('backend/assets/libs/jquery.counterup/jquery.counterup.min.js') }}"></script>
     <script src="{{ asset('backend/assets/libs/feather-icons/feather.min.js') }}"></script>
 
+    <!-- Datatables js -->
+    <script src="{{ asset('backend/assets/libs/datatables.net/js/jquery.dataTables.min.js') }}"></script>
+    <script src="{{ asset('backend/assets/libs/datatables.net-bs5/js/dataTables.bootstrap5.min.js') }}"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <!-- Apexcharts JS -->
     <script src="{{ asset('backend/assets/libs/apexcharts/apexcharts.min.js') }}"></script>
 
     <!-- for basic area chart -->
-    <script src="https://apexcharts.com/samples/assets/stock-prices.js')}}"></script>
+    <script src="https://apexcharts.com/samples/assets/stock-prices.js"></script>
 
     <!-- Widgets Init Js -->
     <script src="{{ asset('backend/assets/js/pages/analytics-dashboard.init.js') }}"></script>
@@ -81,6 +91,9 @@
             }
         @endif
     </script>
+
+    {{-- Page specific scripts --}}
+    @yield('script')
 </body>
 
 </html>

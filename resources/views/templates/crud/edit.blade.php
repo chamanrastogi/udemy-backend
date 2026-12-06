@@ -1,4 +1,4 @@
-<x-main-layout>
+<x-dashboard-layout>
     @section('title', breadcrumb())
 
     @php
@@ -31,4 +31,4 @@
     @section('script')
 
     @stop
-</x-main-layout>
+</x-dashboard-layout>
