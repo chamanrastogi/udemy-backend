@@ -1,8 +1,14 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Backend\BlogCategoryController;
+use App\Http\Controllers\Backend\BlogPostController;
+use App\Http\Controllers\Backend\GatewayOneController;
+use App\Http\Controllers\Backend\GatewayTwoController;
 use App\Http\Controllers\Backend\ServiceController;
+use App\Http\Controllers\Backend\SiteSettingController;
 use App\Http\Controllers\Backend\SliderController;
+use App\Http\Controllers\Backend\TestimonialController;
 use Illuminate\Support\Facades\Route;
 
 // Guest Routes
@@ -27,5 +33,29 @@ Route::middleware(['auth'])->group(function () {
     Route::post('services/delete', [ServiceController::class, 'delete'])->name('service.delete');
 
     Route::resource('services', ServiceController::class);
+
+    // Site settings (update only)
+    Route::get('settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
+    Route::put('settings', [SiteSettingController::class, 'update'])->name('settings.update');
+
+    // Blog category datatable actions
+    Route::post('blog-categories/delete', [BlogCategoryController::class, 'delete'])->name('blog-categories.delete');
+    Route::resource('blog-categories', BlogCategoryController::class);
+
+    // Blog post datatable actions
+    Route::post('blog-posts/delete', [BlogPostController::class, 'delete'])->name('blog-posts.delete');
+    Route::resource('blog-posts', BlogPostController::class);
+
+    // Testimonial datatable actions
+    Route::post('testimonials/delete', [TestimonialController::class, 'delete'])->name('testimonials.delete');
+    Route::resource('testimonials', TestimonialController::class);
+
+    // Gateway one datatable actions
+    Route::post('gateway-ones/delete', [GatewayOneController::class, 'delete'])->name('gateway-ones.delete');
+    Route::resource('gateway-ones', GatewayOneController::class);
+
+    // Gateway two datatable actions
+    Route::post('gateway-twos/delete', [GatewayTwoController::class, 'delete'])->name('gateway-twos.delete');
+    Route::resource('gateway-twos', GatewayTwoController::class);
 
 });

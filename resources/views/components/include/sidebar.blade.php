@@ -96,6 +96,52 @@
                     </div>
                 </li>
 
+                <li>
+                    <a href="#blog" data-bs-toggle="collapse">
+                        <i data-feather="file-text"></i>
+                        <span> Blog </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="blog">
+                        <ul class="nav-second-level">
+                            <li>
+                                <a href="{{ route('blog-categories.index') }}" class="tp-link">Categories</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('blog-posts.index') }}" class="tp-link">Posts</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li>
+                    <a href="{{ route('testimonials.index') }}" class="{{ active_class('testimonials') }}">
+                        <i data-feather="message-square"></i>
+                        <span> Testimonials </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('gateway-ones.index') }}" class="{{ active_class('gateway-ones') }}">
+                        <i data-feather="grid"></i>
+                        <span> Gateway One </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('gateway-twos.index') }}" class="{{ active_class('gateway-twos') }}">
+                        <i data-feather="layers"></i>
+                        <span> Gateway Two </span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('settings.edit') }}" class="{{ active_class('settings') }}">
+                        <i data-feather="settings"></i>
+                        <span> Site Settings </span>
+                    </a>
+                </li>
+
                 <li class="menu-title">Pages</li>
 
                 <li>

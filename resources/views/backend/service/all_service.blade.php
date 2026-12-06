@@ -24,7 +24,7 @@
                                     {{ $dataTable->table() }}
                                 </div>
                                 <div class="ms-3">
-                                    <button id="deleteall" onClick="deleteAllFunction('{{ $routeName }}')"
+                                    <button id="deleteall" onClick="deleteAllFunction('{{ $name }}')"
                                         class="btn btn-danger mb-2 me-4">
                                         <span class="btn-text-inner">Delete Selected</span>
                                     </button>

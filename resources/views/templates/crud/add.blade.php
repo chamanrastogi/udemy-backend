@@ -3,8 +3,8 @@
 
     @php
         // Dynamic model name passed from generation command
-        $name = '{{ModelLower}}';
-        $routeName = '{{RouteResource}}';
+        $name = '{{ ModelLower }}';
+        $routeName = '{{ RouteResource }}';
         $title = Str::headline($name);
     @endphp
 
@@ -14,20 +14,24 @@
         </a>
     </div>
 
-    <div class="page-content">
-        <div class="row">
-            <div class="col-md-12 grid-margin stretch-card">
-                <div class="card">
-                    <div class="card-body">
-                        <h6 class="card-title fw-bold">Add {{ $title }}</h6>
-                         {{-- Located at: resources/views/components/backend/backend_component/{{ModelLower}}-form.blade.php --}}
-                        <x-backend.backend_component.{{ModelLower}}-form :isEdit="false" />
+    <div class="content-page">
+        <div class="content">
+            <div class="container-xxl">
+                <div class="row">
+                    <div class="col-md-12 grid-margin stretch-card">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-title fw-bold">Add {{ $title }}</h6>
+                                {{-- Located at: resources/views/components/backend/backend_component/{{ModelLower}}-form.blade.php --}}
+                                <x-backend.backend_component.{{ ModelLower }}-form :isEdit="false" />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-     @section('script')
+    @section('script')
 
     @stop
 </x-dashboard-layout>
